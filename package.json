@@ -1,0 +1,49 @@
+{
+  "name": "gogame.js",
+  "version": "1.0.0",
+  "description": "A headless high-performance Go (Baduk/Weiqi) logic engine with move validation and scoring.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "src",
+    "dist",
+    "types"
+  ],
+  "scripts": {
+    "test": "node test/test.js",
+    "build": "node -e \"const fs=require('fs'); if(!fs.existsSync('dist'))fs.mkdirSync('dist'); const src=fs.readFileSync('src/index.js','utf8'); const cjs=src.replace('export class','class') + '\\nmodule.exports = { Go };'; fs.writeFileSync('dist/index.cjs', cjs);\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manjisama1/gogame.js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manjisama1/gogame.js/issues"
+  },
+  "homepage": "https://github.com/manjisama1/gogame.js#readme",
+  "keywords": [
+    "go",
+    "baduk",
+    "weiqi",
+    "boardgame",
+    "engine",
+    "logic",
+    "move-generation",
+    "game-logic"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "author": "manjisama1",
+  "license": "MIT"
+}
